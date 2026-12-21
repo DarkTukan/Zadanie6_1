@@ -19,6 +19,8 @@ class WrongStudentName extends Exception { }
 
 class WrongAlbumNumber extends Exception { }
 
+class WrongAge extends Exception { }
+
 class Main {
 
     public static Scanner scan = new Scanner(System.in);
@@ -39,6 +41,8 @@ class Main {
                 System.out.println("Błędne imię studenta!");
             } catch(WrongAlbumNumber e) {
                 System.out.println("Numer albumu już istnieje!");
+            } catch(WrongAge e){
+                System.out.println("Niepoprawny wiek!");
             }
         }
     }
@@ -62,10 +66,13 @@ class Main {
         return name;
     }
 
-    public static void exercise1() throws IOException, WrongStudentName, WrongAlbumNumber {
+    public static void exercise1() throws IOException, WrongStudentName, WrongAlbumNumber, WrongAge {
         var name = ReadName();
         System.out.println("Podaj wiek: ");
         var age = scan.nextInt();
+        if(age<16 || age>100){
+            throw new WrongAge();
+        }
         scan.nextLine();
         System.out.println("Podaj datę urodzenia DD-MM-YYYY");
         var date = scan.nextLine();
