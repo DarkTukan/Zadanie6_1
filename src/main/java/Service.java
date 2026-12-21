@@ -38,4 +38,12 @@ public class Service {
         }
         return null;
     }
+    public Student findStudentByAlbum(String albumNumber) throws IOException {
+        var students = this.getStudents();
+        for(Student current : students) {
+            if(current.GetAlbumNumber().equals(albumNumber))
+                return current;
+        }
+        return null;
+    }
 }

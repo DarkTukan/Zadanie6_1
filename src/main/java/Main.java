@@ -88,9 +88,9 @@ class Main {
 
     public static void exercise3() throws IOException {
         scan.nextLine();
-        System.out.println("Podaj imię: ");
-        var name = scan.nextLine();
-        var wanted = (new Service()).findStudentByName(name);
+        System.out.println("Podaj numer albumu: ");
+        var album = scan.nextLine();
+        var wanted = (new Service()).findStudentByAlbum(album);
         
         if(wanted == null)
             System.out.println("Nie znaleziono...");
