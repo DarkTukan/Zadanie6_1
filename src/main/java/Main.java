@@ -56,9 +56,9 @@ class Main {
         scan.nextLine();
         System.out.println("Podaj imię: ");
         String name = scan.nextLine();
-        if(name.contains(" "))
+        if (name == null || name.trim().isEmpty() || name.contains(" ")){
             throw new WrongStudentName();
-
+    }
         return name;
     }
 
